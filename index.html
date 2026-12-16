@@ -3,131 +3,94 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YA EDITZ - LIVERY STORE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YA EDITZ | LIVERY STORE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080a10;color:white;font-family:Arial,sans-serif}
-header{background:#111725;padding:24px;text-align:center;border-bottom:1px solid #263449}
-.logo{font-size:32px;font-weight:900;letter-spacing:3px}
-.logo span,.blue{color:#00c8ff}
-header p{font-size:11px;color:#9ba8b8;margin-top:8px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(145deg,#12223a,#080a10)}
-.hero h1{font-size:34px}
-.hero p{color:#aab3c2;margin-top:18px;line-height:1.7}
-.line{height:4px;width:75px;background:#00c8ff;margin:22px auto}
-.section{padding:35px 15px}
-.section h2{text-align:center;font-size:26px}
-.search{display:block;width:100%;max-width:500px;margin:25px auto;padding:16px;background:#151d2b;color:white;border:1px solid #34425a;border-radius:12px;font-size:16px;outline:none}
-.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1000px;margin:25px auto}
-.card{background:#151b28;border:1px solid #29364b;border-radius:15px;padding:15px;overflow:hidden}
-.preview{width:100%;height:190px;object-fit:contain;background:#0b1019;border-radius:10px;margin-bottom:15px}
-.fileicon{height:190px;display:flex;align-items:center;justify-content:center;font-size:65px;background:#0b1019;border-radius:10px;margin-bottom:15px}
-.card h3{font-size:16px;overflow-wrap:anywhere;margin-bottom:10px}
-.card p{font-size:12px;color:#929fb0;margin-bottom:16px}
-.btn{display:block;text-align:center;text-decoration:none;background:#00bce9;color:#001018;padding:14px;border-radius:9px;font-weight:bold}
-.btn:active{opacity:.7}
-.status{text-align:center;color:#aab3c2;font-size:13px}
-footer{text-align:center;background:#111725;padding:28px;color:#8d9aad;font-size:12px}
-footer strong{color:#00c8ff}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ background:#111;
+ border-bottom:1px solid #333;
+}
+header h1{
+ font-size:32px;
+ margin:0;
+ letter-spacing:3px;
+}
+header p{color:#aaa}
+.container{
+ padding:20px;
+ max-width:900px;
+ margin:auto;
+}
+h2{color:#fff}
+.card{
+ background:#151515;
+ border:1px solid #333;
+ border-radius:14px;
+ padding:15px;
+ margin:20px 0;
+}
+.card img{
+ width:100%;
+ border-radius:10px;
+}
+.card h3{margin:15px 0}
+.download{
+ display:block;
+ text-align:center;
+ background:#00c878;
+ color:black;
+ text-decoration:none;
+ padding:14px;
+ border-radius:8px;
+ font-weight:bold;
+ margin-top:12px;
+}
+.download:hover{background:#00ed91}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#888;
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">YA <span>EDITZ</span></div>
-<p>PREMIUM LIVERY & MOD DOWNLOADS</p>
+<h1>YA EDITZ</h1>
+<p>PREMIUM LIVERY COLLECTION</p>
 </header>
 
-<section class="hero">
-<h1>WELCOME TO <span class="blue">YA EDITZ</span></h1>
-<div class="line"></div>
-<p>Your destination for premium liveries.<br>
-Explore and download your favourite designs!</p>
-</section>
+<div class="container">
+<h2>🔥 Latest LIVERIES</h2>
 
-<section class="section">
-<h2>OUR <span class="blue">LIVERIES</span></h2>
-<input class="search" id="search" placeholder="🔍 Search your livery..." oninput="filterFiles()">
-<div class="status" id="status">Loading...</div>
-<div class="files" id="files"></div>
-</section>
+<div class="card">
+<img src="PASTE_PREVIEW_IMAGE_LINK_HERE"
+alt="Livery Preview">
+
+<h3>NEW BUS LIVERY 01</h3>
+<p>Created by YA EDITZ</p>
+
+<a class="download"
+href="PASTE_GOOGLE_DRIVE_DOWNLOAD_LINK_HERE"
+download>
+⬇ DOWNLOAD PNG
+</a>
+</div>
+
+</div>
 
 <footer>
-<strong>YA EDITZ</strong><br><br>
-© 2026 YA EDITZ. All Rights Reserved.
+© 2026 YA EDITZ | ALL RIGHTS RESERVED
 </footer>
 
-<script>
-const api="https://api.github.com/repos/shineshine2354-ship-it/yaeditz.github.io/contents/";
-let allFiles=[];
-
-async function loadFiles(){
-try{
-const res=await fetch(api);
-if(!res.ok)throw Error();
-const data=await res.json();
-allFiles=data.filter(f=>f.type==="file"&&!["readme.md","index.html"].includes(f.name.toLowerCase()));
-displayFiles(allFiles);
-}catch(e){
-document.getElementById("status").textContent="Unable to load files.";
-}
-}
-
-function displayFiles(files){
-const box=document.getElementById("files");
-const status=document.getElementById("status");
-box.innerHTML="";
-status.textContent=files.length+" LIVERY FILE(S) AVAILABLE";
-
-if(!files.length){
-status.textContent="No liveries found.";
-return;
-}
-
-files.forEach(file=>{
-const card=document.createElement("div");
-card.className="card";
-
-const isImage=/\.(png|jpe?g|webp|gif)$/i.test(file.name);
-
-if(isImage){
-const img=document.createElement("img");
-img.className="preview";
-img.src=file.download_url;
-img.alt=file.name;
-card.appendChild(img);
-}else{
-const icon=document.createElement("div");
-icon.className="fileicon";
-icon.textContent="📦";
-card.appendChild(icon);
-}
-
-const title=document.createElement("h3");
-title.textContent=file.name;
-
-const info=document.createElement("p");
-info.textContent="YA EDITZ • LIVERY DOWNLOAD";
-
-const link=document.createElement("a");
-link.className="btn";
-link.href=file.download_url;
-link.target="_blank";
-link.rel="noopener";
-link.textContent="⬇ DOWNLOAD NOW";
-
-card.append(title,info,link);
-box.appendChild(card);
-});
-}
-
-function filterFiles(){
-const q=document.getElementById("search").value.toLowerCase();
-displayFiles(allFiles.filter(f=>f.name.toLowerCase().includes(q)));
-}
-
-loadFiles();
-</script>
 </body>
 </html>
