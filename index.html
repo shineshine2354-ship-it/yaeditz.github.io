@@ -3,196 +3,131 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YA EDITZ | LIVERY STORE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YA EDITZ - LIVERY STORE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#080a0f;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:25px 18px;
- background:#10141e;
- border-bottom:1px solid #252b38;
- text-align:center;
-}
-.logo{
- font-size:32px;
- font-weight:900;
- letter-spacing:3px;
- color:#fff;
-}
-.logo span{color:#00c8ff}
-header p{color:#929baa;margin-top:8px;font-size:12px}
-.hero{
- text-align:center;
- padding:65px 18px;
- background:linear-gradient(145deg,#101a2c,#080a0f);
-}
-.hero h1{font-size:35px;margin-bottom:12px}
-.hero h1 span{color:#00c8ff}
-.hero p{color:#aab2c0;font-size:14px;line-height:1.7}
-.line{
- width:65px;height:3px;
- background:#00c8ff;
- margin:22px auto;
-}
-.search{
- display:block;
- width:90%;
- max-width:450px;
- margin:25px auto;
- padding:15px;
- border-radius:10px;
- border:1px solid #30394b;
- background:#151b27;
- color:white;
- font-size:15px;
- outline:none;
-}
-.section{padding:25px 18px 50px}
-.section h2{text-align:center;font-size:25px}
-.section h2 span{color:#00c8ff}
-.files{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:16px;
- max-width:950px;
- margin:28px auto;
-}
-.card{
- background:#131925;
- border:1px solid #283449;
- border-radius:13px;
- padding:22px;
- transition:.2s;
-}
-.card:hover{border-color:#00c8ff;transform:translateY(-3px)}
-.fileicon{font-size:35px;margin-bottom:15px}
-.card h3{font-size:16px;word-break:break-word}
-.card p{font-size:12px;color:#8995a7;margin:10px 0 18px}
-.btn{
- display:block;
- text-align:center;
- text-decoration:none;
- padding:12px;
- background:#00b9ec;
- color:#001018;
- font-weight:bold;
- border-radius:8px;
-}
-.status{text-align:center;color:#9ba7b8;font-size:13px}
-footer{
- text-align:center;
- padding:25px;
- background:#10141e;
- color:#8995a7;
- font-size:12px;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080a10;color:white;font-family:Arial,sans-serif}
+header{background:#111725;padding:24px;text-align:center;border-bottom:1px solid #263449}
+.logo{font-size:32px;font-weight:900;letter-spacing:3px}
+.logo span,.blue{color:#00c8ff}
+header p{font-size:11px;color:#9ba8b8;margin-top:8px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(145deg,#12223a,#080a10)}
+.hero h1{font-size:34px}
+.hero p{color:#aab3c2;margin-top:18px;line-height:1.7}
+.line{height:4px;width:75px;background:#00c8ff;margin:22px auto}
+.section{padding:35px 15px}
+.section h2{text-align:center;font-size:26px}
+.search{display:block;width:100%;max-width:500px;margin:25px auto;padding:16px;background:#151d2b;color:white;border:1px solid #34425a;border-radius:12px;font-size:16px;outline:none}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1000px;margin:25px auto}
+.card{background:#151b28;border:1px solid #29364b;border-radius:15px;padding:15px;overflow:hidden}
+.preview{width:100%;height:190px;object-fit:contain;background:#0b1019;border-radius:10px;margin-bottom:15px}
+.fileicon{height:190px;display:flex;align-items:center;justify-content:center;font-size:65px;background:#0b1019;border-radius:10px;margin-bottom:15px}
+.card h3{font-size:16px;overflow-wrap:anywhere;margin-bottom:10px}
+.card p{font-size:12px;color:#929fb0;margin-bottom:16px}
+.btn{display:block;text-align:center;text-decoration:none;background:#00bce9;color:#001018;padding:14px;border-radius:9px;font-weight:bold}
+.btn:active{opacity:.7}
+.status{text-align:center;color:#aab3c2;font-size:13px}
+footer{text-align:center;background:#111725;padding:28px;color:#8d9aad;font-size:12px}
 footer strong{color:#00c8ff}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">YA <span>EDITZ</span></div>
- <p>PREMIUM LIVERY & MOD DOWNLOADS</p>
+<div class="logo">YA <span>EDITZ</span></div>
+<p>PREMIUM LIVERY & MOD DOWNLOADS</p>
 </header>
 
 <section class="hero">
- <h1>WELCOME TO <span>YA EDITZ</span></h1>
- <div class="line"></div>
- <p>Your destination for premium liveries.<br>
- Explore and download your favourite designs!</p>
+<h1>WELCOME TO <span class="blue">YA EDITZ</span></h1>
+<div class="line"></div>
+<p>Your destination for premium liveries.<br>
+Explore and download your favourite designs!</p>
 </section>
 
 <section class="section">
- <h2>OUR <span>LIVERIES</span></h2>
- <input class="search" id="search"
- placeholder="🔍 Search your livery..."
- oninput="filterFiles()">
-
- <div class="status" id="status">Loading liveries...</div>
- <div class="files" id="files"></div>
+<h2>OUR <span class="blue">LIVERIES</span></h2>
+<input class="search" id="search" placeholder="🔍 Search your livery..." oninput="filterFiles()">
+<div class="status" id="status">Loading...</div>
+<div class="files" id="files"></div>
 </section>
 
 <footer>
- <strong>YA EDITZ</strong><br><br>
- © 2026 YA EDITZ. All Rights Reserved.
+<strong>YA EDITZ</strong><br><br>
+© 2026 YA EDITZ. All Rights Reserved.
 </footer>
 
 <script>
 const api="https://api.github.com/repos/shineshine2354-ship-it/yaeditz.github.io/contents/";
-
 let allFiles=[];
 
 async function loadFiles(){
- const status=document.getElementById("status");
- try{
-  const response=await fetch(api);
-  if(!response.ok) throw new Error("Unable to load files");
-  const data=await response.json();
-
-  allFiles=data.filter(file=>
-   file.type==="file" &&
-   !["README.md","index.html"].includes(file.name.toLowerCase())
-  );
-
-  displayFiles(allFiles);
- }catch(error){
-  status.textContent="Unable to load files. Please try again later.";
- }
+try{
+const res=await fetch(api);
+if(!res.ok)throw Error();
+const data=await res.json();
+allFiles=data.filter(f=>f.type==="file"&&!["readme.md","index.html"].includes(f.name.toLowerCase()));
+displayFiles(allFiles);
+}catch(e){
+document.getElementById("status").textContent="Unable to load files.";
+}
 }
 
 function displayFiles(files){
- const container=document.getElementById("files");
- const status=document.getElementById("status");
- container.innerHTML="";
+const box=document.getElementById("files");
+const status=document.getElementById("status");
+box.innerHTML="";
+status.textContent=files.length+" LIVERY FILE(S) AVAILABLE";
 
- if(files.length===0){
-  status.textContent="No liveries found.";
-  return;
- }
+if(!files.length){
+status.textContent="No liveries found.";
+return;
+}
 
- status.textContent=files.length+" DOWNLOADABLE FILE(S) AVAILABLE";
+files.forEach(file=>{
+const card=document.createElement("div");
+card.className="card";
 
- files.forEach(file=>{
-  const card=document.createElement("div");
-  card.className="card";
+const isImage=/\.(png|jpe?g|webp|gif)$/i.test(file.name);
 
-  const icon=document.createElement("div");
-  icon.className="fileicon";
-  icon.textContent="📦";
+if(isImage){
+const img=document.createElement("img");
+img.className="preview";
+img.src=file.download_url;
+img.alt=file.name;
+card.appendChild(img);
+}else{
+const icon=document.createElement("div");
+icon.className="fileicon";
+icon.textContent="📦";
+card.appendChild(icon);
+}
 
-  const title=document.createElement("h3");
-  title.textContent=file.name;
+const title=document.createElement("h3");
+title.textContent=file.name;
 
-  const info=document.createElement("p");
-  info.textContent="YA EDITZ • LIVERY DOWNLOAD";
+const info=document.createElement("p");
+info.textContent="YA EDITZ • LIVERY DOWNLOAD";
 
-  const link=document.createElement("a");
-  link.className="btn";
-  link.href=file.download_url;
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent="⬇ DOWNLOAD NOW";
+const link=document.createElement("a");
+link.className="btn";
+link.href=file.download_url;
+link.target="_blank";
+link.rel="noopener";
+link.textContent="⬇ DOWNLOAD NOW";
 
-  card.append(icon,title,info,link);
-  container.appendChild(card);
- });
+card.append(title,info,link);
+box.appendChild(card);
+});
 }
 
 function filterFiles(){
- const value=document.getElementById("search").value.toLowerCase();
- displayFiles(allFiles.filter(file=>
-  file.name.toLowerCase().includes(value)
- ));
+const q=document.getElementById("search").value.toLowerCase();
+displayFiles(allFiles.filter(f=>f.name.toLowerCase().includes(q)));
 }
 
 loadFiles();
 </script>
-
 </body>
 </html>
